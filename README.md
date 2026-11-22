@@ -31,6 +31,7 @@ python3 -m venv .venv
 .venv/bin/python scripts/run_models.py          # -> results/ (baselines and models)
 .venv/bin/python scripts/error_analysis.py      # -> results/error_analysis/
 .venv/bin/python scripts/direction_analysis.py  # -> results/direction_analysis/
+.venv/bin/python scripts/age_direction_plots.py # -> results/age_direction/ (figures)
 ```
 
 `build_dataset.py` and `make_split.py` were originally run with pandas 3.0.2 and scikit-learn 1.8.0; the other scripts with the versions in `requirements.txt`.

@@ -11,6 +11,7 @@ python3 scripts/make_split.py                   # main sample -> data/folds.csv
 .venv/bin/python scripts/run_models.py          # -> results/
 .venv/bin/python scripts/error_analysis.py      # -> results/error_analysis/
 .venv/bin/python scripts/direction_analysis.py  # -> results/direction_analysis/
+.venv/bin/python scripts/age_direction_plots.py # -> results/age_direction/ (figures)
 ```
 
 ## 1. Corpora
@@ -217,7 +218,7 @@ Each linguistic feature appears twice: as is, and prefixed with the session lang
 
 Evaluation: macro-F1 (mean and SD over folds) and per-class F1, confusion matrices, and breakdowns by corpus, age and length. Generalisation across children comes from the grouped folds. Generalisation across corpora is tested by training without FerFuLice and testing on FerFuLice up to 3;6 (another country and family setup).
 
-Not done: a descriptive analysis of the twins' switching from 1 to 6 years using the `main_sample == 0` data.
+The descriptive analysis of the twins' switching from 1 to 6 years is in section 15.
 
 ## 12. Software
 
@@ -242,3 +243,16 @@ Code: `scripts/direction_analysis.py`. Descriptive only: no model is trained and
 - lexical diversity of `other` utterances per direction (types, tokens, types per 100 tokens, share of utterances containing one of the 10 most frequent words).
 
 It imports `error_analysis.py` to reuse the lexicon, which re-runs that script and rewrites the same tables. Results are in `results/RESULTS.md` section 6.
+
+## 15. Switch rates by age and session language (figures)
+
+Code: `scripts/age_direction_plots.py`. Descriptive only, no models and no tests. For each corpus, session language and age bin it computes the share of child utterances that are `other` or `mixed`. In an English session a switch goes into Spanish, in a Spanish session into English.
+
+- Uses all data, including FerFuLice above 3;6, since nothing is trained.
+- Age bins: Hoff uses its three waves (30, 36, 42 months); the other corpora use 6-month bins.
+- Bins with fewer than 100 utterances are left out of the figures but kept in the table.
+- Utterances are pooled, so children who talk more count more.
+- Only 31 of the 82 Hoff children were recorded at all three waves (30 at two, 21 at one), so the Hoff age curves partly compare different children.
+
+Outputs in `results/age_direction/`: `rates_by_age.csv`, `summary_by_corpus.csv`, `hoff_children_per_wave_count.csv`, and figures `fig1_english_speaking_countries.png` (Hoff, Deuchar, Pérez-Bazán), `fig2_spain_ferfulice.png` and `fig3_summary_by_corpus_session.png`.
+

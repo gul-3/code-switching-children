@@ -42,6 +42,26 @@ Using a word-language lexicon built from the monolingual utterances (a heuristic
 Within mixed utterances, a Spanish determiner directly followed by an English word (*un cake*, *una zebra*) occurs 750 times; an English determiner followed by a Spanish word (*a jirafa*, *the sopa*) occurs 271 times. The direction holds in Hoff Spanish sessions (538 vs 144), Hoff English sessions (160 vs 103) and FerFuLice English sessions (33 vs 20). The determiner lists are fixed in `error_analysis.py`, and the language of the following word comes from the heuristic lexicon.
 [`results/error_analysis/determiner_pattern_by_corpus.csv`; `results/direction_analysis/determiner_pattern_by_corpus_session.csv`]
 
+### 5b. Switching by age and session language
+
+Figures in `results/age_direction/`. All ages are used here, including the FerFuLice twins above 3;6. Bins with fewer than 100 utterances are not shown.
+
+| Corpus | English session (switches into Spanish) | Spanish session (switches into English) |
+|---|---|---|
+| Hoff (USA) | 12.5% | 16.2% |
+| Deuchar (UK) | 9.6% | 8.5% |
+| Pérez-Bazán (USA) | no English sessions | 3.6% |
+| FerFuLice (Spain), ages 1 to 6 | 6.5% | 1.5% |
+
+(full switches + mixed, as % of child utterances)
+
+- Hoff, 2;6 to 3;6: in English sessions full switches into Spanish drop from 14.2% to 11.1% to 6.5%. In Spanish sessions full switches into English stay between 11.8% and 14.4%, and mixed utterances rise from 2.3% to 3.7% to 4.0%. Only 31 of the 82 children were recorded at all three waves, so this is partly a comparison of different children.
+- FerFuLice: in English sessions full switches into Spanish are 20% at 1;6 to 1;11 and 22% at 2;0 to 2;5, then 4.7% at 2;6 to 2;11 and at most 2.6% from 3;0 on. In Spanish sessions switches into English stay at or below 3% at every age.
+- Deuchar (one child): full switches fall from about 12.5% at 1;6 to 1;11 to 3 to 4% at 2;0 to 2;5 in both session types.
+- Pérez-Bazán: switches into English stay at or below 3.7% at all ages.
+
+[`results/age_direction/rates_by_age.csv`, `summary_by_corpus.csv`, `hoff_children_per_wave_count.csv`]
+
 ## B. What the models show
 
 ### 6. Switching can be predicted from the words, in children the model has not seen
@@ -135,7 +155,7 @@ TalkBank's `%mor` tier is generated automatically with one language per file. In
 ## What the project does not show
 
 - Whether any difference is statistically significant (no tests were run).
-- A developmental trend: age is confounded with corpus below 2;6, and the twins' data above 3;6 were not analysed.
+- A developmental trend across corpora: age is confounded with corpus below 2;6. Within a corpus (finding 5b) the age curves are descriptive, based on few children (FerFuLice 2, Deuchar 1) or partly different children per wave (Hoff).
 - Why children switch more in one session language than the other: there is no dominance or proficiency measure in the data.
 - How the children process language: the models show which cues are associated with switching, not the mechanism behind it.
 - The word-language lexicon used in findings 4, 5, 11 and 12 is a heuristic. It misclassifies rare words, child forms and loanwords.
